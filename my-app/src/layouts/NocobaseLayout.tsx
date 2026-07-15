@@ -24,7 +24,19 @@ export default function NocobaseLayout() {
         ))}
       </nav>
       <main className="nocobase-content">
-        {isNocobaseRoute ? <WujieReactNocobase /> : <WujieReactSubApp />}
+        {/* Keep alive hosts connected; detaching NocoBase clears its internal KeepAlive slot. */}
+        <div
+          aria-hidden={!isNocobaseRoute}
+          style={{ position: 'absolute', inset: 0, visibility: isNocobaseRoute ? 'visible' : 'hidden' }}
+        >
+          <WujieReactNocobase />
+        </div>
+        <div
+          aria-hidden={isNocobaseRoute}
+          style={{ position: 'absolute', inset: 0, visibility: isNocobaseRoute ? 'hidden' : 'visible' }}
+        >
+          <WujieReactSubApp />
+        </div>
       </main>
     </div>
   )
