@@ -22,13 +22,13 @@ WujieReact.setupApp({
 
 export default function WujieReactNocobase() {
   const { pathname } = useLocation()
-  const page = NOCOBASE_PAGES.find((item) => item.path === pathname) ?? NOCOBASE_PAGES[0]
-  const embedPath = new URL(page.url).pathname
-  const [initialUrl] = useState(() => withToken(page.url))
+  const page = NOCOBASE_PAGES.find((item) => item.path === pathname)
+  const embedPath = page ? new URL(page.url).pathname : null
+  const [initialUrl] = useState(() => withToken((page ?? NOCOBASE_PAGES[0]).url))
   const activeEmbedPathRef = useRef(embedPath)
 
   useEffect(() => {
-    if (activeEmbedPathRef.current === embedPath) return
+    if (!embedPath || activeEmbedPathRef.current === embedPath) return
 
     WujieReact.bus.$emit('wujie:embed-navigate', embedPath)
     activeEmbedPathRef.current = embedPath
@@ -42,10 +42,6 @@ export default function WujieReactNocobase() {
     fetch: credentialsFetch,
     attrs: { src: `${window.location.origin}/empty.html` },
     alive: true,
-
-    activated: () => {
-      WujieReact.bus.$emit('wujie:embed-navigate', activeEmbedPathRef.current)
-    }
   }
 
   return <WujieReact {...wujieProps} />
