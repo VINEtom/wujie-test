@@ -41,7 +41,7 @@ export default function WujieReactNocobase() {
     url: initialUrl,
     fetch: credentialsFetch,
     attrs: { src: `${window.location.origin}/empty.html` },
-    alive: true,
+    // alive: true,
   }
 
   return <WujieReact {...wujieProps} />
